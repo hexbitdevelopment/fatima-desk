@@ -26,7 +26,7 @@ import sys
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-REPO = 'hassanxs/fatima-desk'
+REPO = 'hexbitdevelopment/fatima-desk'
 KEY_ID = '2026-fd-ed25519-1'
 CONTEXT = b'RustDesk update metadata v1\n'   # must match update_metadata.rs
 MANIFEST = 'fatimadesk-update.json'

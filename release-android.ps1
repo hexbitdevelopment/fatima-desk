@@ -33,7 +33,7 @@ param(
 $project = "fatima-desk"
 $appId   = "1:803264935208:android:fa429031126b0b5e5c0c1d"
 # -----------------------------------------
-$repo     = "hassanxs/fatima-desk"
+$repo     = "hexbitdevelopment/fatima-desk"
 $workflow = "fatima-desk-android.yml"
 
 $ErrorActionPreference = "Stop"

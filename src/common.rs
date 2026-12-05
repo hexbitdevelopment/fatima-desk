@@ -3131,7 +3131,7 @@ mod tests {
 
     #[test]
     fn parses_fatimadesk_release_url() {
-        let update_url = "https://github.com/hassanxs/fatima-desk/releases/tag/v1.5.3-fd2";
+        let update_url = "https://github.com/hexbitdevelopment/fatima-desk/releases/tag/v1.5.3-fd2";
 
         assert_eq!(release_id_from_update_url(update_url).unwrap(), "v1.5.3-fd2");
         assert_eq!(display_version_from_release_id("v1.5.3-fd2").unwrap(), "1.5.3-fd2");

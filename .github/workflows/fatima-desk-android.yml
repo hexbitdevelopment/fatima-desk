@@ -35,7 +35,7 @@ on:
       firebase_groups:
         description: "Firebase App Distribution tester groups (comma-separated; empty = don't send)"
         type: string
-        default: "private"
+        default: ""
       release_notes:
         description: "Release notes shown to testers"
         type: string
@@ -253,8 +253,8 @@ jobs:
       - name: Check the server and key compiled in
         run: |
           so=./flutter/android/app/src/main/jniLibs/${{ matrix.job.abi }}/librustdesk.so
-          strings "$so" | grep -q '217.77.7.236:21216' && echo "server address: found"
-          strings "$so" | grep -q 'aJVhTH6HNoPGjnx5RsWJIk3lUZKFN2ZfvMJBJU7N+Bs=' && echo "server key: found"
+          strings "$so" | grep -q 'fd.valahu.org:21216' && echo "server address: found"
+          strings "$so" | grep -q 'argSb66eC296U5FU+G3wSzS7Fe2fYGb3jpe74iO1ls8=' && echo "server key: found"
 
       - name: Write signing config
         env:

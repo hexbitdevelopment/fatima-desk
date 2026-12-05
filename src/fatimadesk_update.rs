@@ -1,4 +1,4 @@
-//! Fatima Desk updates come from the GitHub releases of hassanxs/fatima-desk.
+//! Fatima Desk updates come from the GitHub releases of hexbitdevelopment/fatima-desk.
 //!
 //! Each release is tagged `v<VERSION>-fd<N>`. The check asks GitHub for the
 //! latest release; when it is newer than [`RELEASE`], its page URL becomes the
@@ -7,12 +7,12 @@
 
 use hbb_common::{bail, log, ResultType};
 
-pub const REPO_OWNER: &str = "hassanxs";
+pub const REPO_OWNER: &str = "hexbitdevelopment";
 pub const REPO_NAME: &str = "fatima-desk";
 /// The release this build is part of. Bump it for every release.
 pub const RELEASE: &str = "1.5.3-fd8";
 pub const UPDATE_METADATA_FILE: &str = "fatimadesk-update.json";
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/hassanxs/fatima-desk/releases/latest";
+const LATEST_RELEASE_API: &str = "https://api.github.com/repos/hexbitdevelopment/fatima-desk/releases/latest";
 const MAX_RESPONSE_BYTES: usize = 1024 * 1024;
 
 /// `1.5.3-fd2` or `v1.5.3-fd2` -> (1, 5, 3, 2). A plain `1.5.3` is build 0.

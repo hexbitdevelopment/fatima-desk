@@ -30,7 +30,7 @@ Future<void> fdAndroidUpdate(String releasePageUrl) async {
     _askToAllowInstalls();
     return;
   }
-  final url = 'https://github.com/hassanxs/fatima-desk/releases/download/'
+  final url = 'https://github.com/hexbitdevelopment/fatima-desk/releases/download/'
       '$tag/fatimadesk-${m.group(1)}-$abi.apk';
 
   double progress = 0;

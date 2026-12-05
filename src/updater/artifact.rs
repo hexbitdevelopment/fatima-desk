@@ -216,7 +216,7 @@ mod tests {
     #[test]
     fn update_download_file_accepts_expected_github_asset_urls() {
         let file = get_update_download_file_from_url(
-            "https://github.com/hassanxs/fatima-desk/releases/download/v1.5.3-fd2/fatimadesk-1.5.3-x64.msi",
+            "https://github.com/hexbitdevelopment/fatima-desk/releases/download/v1.5.3-fd2/fatimadesk-1.5.3-x64.msi",
         )
         .expect("valid GitHub release asset URL");
 
