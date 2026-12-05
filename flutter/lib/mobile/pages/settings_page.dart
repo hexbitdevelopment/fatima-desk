@@ -1061,7 +1061,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                     (fdRelease.isNotEmpty ? fdRelease : version)),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('Fatima Desk'),
+                  child: Text('Remonti'),
                 ),
                 leading: Icon(Icons.info)),
             SettingsTile(
@@ -1193,12 +1193,15 @@ void showThemeSettings(OverlayDialogManager dialogManager) async {
 void showAbout(OverlayDialogManager dialogManager) {
   dialogManager.show((setState, close, context) {
     return CustomAlertDialog(
-      title: Text('About Fatima Desk'),
+      title: Text('About Remonti'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: ${fdRelease.isNotEmpty ? fdRelease : version}'),
-        Text('Copyright © ${DateTime.now().year} Hassan Latif.'),
-        Text('Made with heart in Pakistan!',
+        Text('Developer: Hexbit Development - Popescu Flavius',
             style: TextStyle(fontWeight: FontWeight.w800)),
+        Text(
+            'Copyright © ${DateTime.now().year} Hexbit Development - Popescu Flavius.'),
+        Text(
+            'Based on Fatima Desk © Hassan Latif and on RustDesk © Purslane Tech Pte. Ltd. (AGPL-3.0).'),
       ]),
       actions: [],
     );

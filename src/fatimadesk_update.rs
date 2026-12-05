@@ -11,7 +11,7 @@ pub const REPO_OWNER: &str = "hexbitdevelopment";
 pub const REPO_NAME: &str = "fatima-desk";
 /// The release this build is part of. Bump it for every release.
 pub const RELEASE: &str = "1.5.3-fd8";
-pub const UPDATE_METADATA_FILE: &str = "fatimadesk-update.json";
+pub const UPDATE_METADATA_FILE: &str = "remonti-update.json";
 const LATEST_RELEASE_API: &str = "https://api.github.com/repos/hexbitdevelopment/fatima-desk/releases/latest";
 const MAX_RESPONSE_BYTES: usize = 1024 * 1024;
 
@@ -56,7 +56,7 @@ fn newer_release_url() -> ResultType<Option<String>> {
     let response = client
         .get(LATEST_RELEASE_API)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", "FatimaDesk-Updater")
+        .header("User-Agent", "Remonti-Updater")
         .timeout(std::time::Duration::from_secs(30))
         .send()?;
     if !response.status().is_success() {
@@ -71,7 +71,7 @@ fn newer_release_url() -> ResultType<Option<String>> {
         bail!("Update check response has no tag_name");
     };
     let Some(latest_release) = parse_release(tag) else {
-        bail!("Latest release tag is not a Fatima Desk release: {tag}");
+        bail!("Latest release tag is not a Remonti release: {tag}");
     };
     let Some(current) = parse_release(RELEASE) else {
         bail!("This build's release is invalid: {RELEASE}");
@@ -93,7 +93,7 @@ pub fn check() -> ResultType<()> {
     };
     *crate::common::SOFTWARE_UPDATE_URL.lock().unwrap() = url.clone();
     if !url.is_empty() {
-        log::info!("Fatima Desk update available: {url}");
+        log::info!("Remonti update available: {url}");
         #[cfg(feature = "flutter")]
         {
             let data = serde_json::json!({"name": "check_software_update_finish", "url": url});

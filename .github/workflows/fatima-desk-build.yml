@@ -13,7 +13,7 @@
 # roughly 40-60 runner minutes (400-600 billed); Rust and vcpkg caches make
 # later runs faster.
 
-name: Fatima Desk build
+name: Remonti build
 
 on:
   workflow_dispatch:
@@ -153,7 +153,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
         with:
-          prefix-key: fatimadesk-${{ matrix.job.os }}
+          prefix-key: remonti-${{ matrix.job.os }}
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -174,7 +174,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build Fatima Desk
+      - name: Build Remonti
         run: |
           if [ "${{ matrix.job.target }}" = "aarch64-apple-darwin" ]; then
             MIN_MACOS_VERSION="12.3"
@@ -188,19 +188,19 @@ jobs:
 
       - name: Create unsigned DMG
         run: |
-          APP=./flutter/build/macos/Build/Products/Release/FatimaDesk.app
+          APP=./flutter/build/macos/Build/Products/Release/Remonti.app
           test -d "$APP"
           CREATE_DMG="$(readlink -f "$(command -v create-dmg)")"
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
-          create-dmg --volname "Fatima Desk" --icon "FatimaDesk.app" 200 190 --hide-extension "FatimaDesk.app" \
+          create-dmg --volname "Remonti" --icon "Remonti.app" 200 190 --hide-extension "Remonti.app" \
             --window-size 800 400 --app-drop-link 600 185 \
-            "fatimadesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg" "$APP"
+            "remonti-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg" "$APP"
 
       - name: Upload DMG
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: fatimadesk-${{ env.VERSION }}-macos-${{ matrix.job.arch }}
-          path: fatimadesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg
+          name: remonti-${{ env.VERSION }}-macos-${{ matrix.job.arch }}
+          path: remonti-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg
           if-no-files-found: error
           retention-days: 7
 
@@ -272,7 +272,7 @@ jobs:
       # No githubToken: the action would otherwise cache its image in this repo's
       # package registry, which counts against a private repo's storage.
       - uses: rustdesk-org/run-on-arch-action@d3fcfbb632b84cf7f6bc772bfaaa2c2f4f8789a8
-        name: Build Fatima Desk
+        name: Build Remonti
         with:
           arch: x86_64
           distro: ubuntu18.04
@@ -323,22 +323,22 @@ jobs:
             export CARGO_INCREMENTAL=0
             export DEB_ARCH=amd64
             python3 ./build.py --flutter --skip-cargo
-            for name in fatimadesk*??.deb; do mv "$name" "${name%%.deb}-x86_64.deb"; done
+            for name in remonti*??.deb; do mv "$name" "${name%%.deb}-x86_64.deb"; done
 
             # .rpm (Fedora/RHEL) and .rpm (openSUSE)
             HBB=$(pwd) rpmbuild ./res/rpm-flutter.spec -bb
-            for name in ~/rpmbuild/RPMS/x86_64/fatimadesk*??.rpm; do mv "$name" /workspace/"$(basename "${name%%.rpm}").rpm"; done
+            for name in ~/rpmbuild/RPMS/x86_64/remonti*??.rpm; do mv "$name" /workspace/"$(basename "${name%%.rpm}").rpm"; done
             HBB=$(pwd) rpmbuild ./res/rpm-flutter-suse.spec -bb
-            for name in ~/rpmbuild/RPMS/x86_64/fatimadesk*??.rpm; do mv "$name" /workspace/"$(basename "${name%%.rpm}")-suse.rpm"; done
-            ls -l /workspace/fatimadesk*
+            for name in ~/rpmbuild/RPMS/x86_64/remonti*??.rpm; do mv "$name" /workspace/"$(basename "${name%%.rpm}")-suse.rpm"; done
+            ls -l /workspace/remonti*
 
       - name: Upload Linux packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: fatimadesk-${{ env.VERSION }}-linux-x86_64
+          name: remonti-${{ env.VERSION }}-linux-x86_64
           path: |
-            fatimadesk-*.deb
-            fatimadesk-*.rpm
+            remonti-*.deb
+            remonti-*.rpm
           if-no-files-found: error
           retention-days: 7
 
@@ -404,7 +404,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
         with:
-          prefix-key: fatimadesk-windows-2022
+          prefix-key: remonti-windows-2022
 
       - name: Setup vcpkg with GitHub Actions binary cache
         uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
@@ -423,7 +423,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build Fatima Desk (app, install .exe, portable .zip, MSI)
+      - name: Build Remonti (app, install .exe, portable .zip, MSI)
         env:
           FD_FLUTTER_ROOT: ${{ steps.flutter.outputs['CACHE-PATH'] }}
           FD_NUGET: nuget
@@ -436,10 +436,10 @@ jobs:
       - name: Upload Windows packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: fatimadesk-${{ env.VERSION }}-windows-x64
+          name: remonti-${{ env.VERSION }}-windows-x64
           path: |
-            dist/fatimadesk-*-x64.msi
-            dist/fatimadesk-*-install.exe
-            dist/fatimadesk-*-windows-portable.zip
+            dist/remonti-*-x64.msi
+            dist/remonti-*-install.exe
+            dist/remonti-*-windows-portable.zip
           if-no-files-found: error
           retention-days: 7

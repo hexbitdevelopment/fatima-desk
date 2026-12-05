@@ -1,7 +1,7 @@
 <#
-  Fatima Desk: ship an Android build that CI has already built and signed.
+  Remonti: ship an Android build that CI has already built and signed.
 
-  The APKs are built by the "Fatima Desk Android" GitHub workflow (this PC has
+  The APKs are built by the "Remonti Android" GitHub workflow (this PC has
   no Android Rust toolchain). This script:
     1. picks a finished run (the newest successful one, or -RunId),
     2. downloads its APKs to ..\releases\android\run-<id>\,
@@ -52,7 +52,7 @@ Write-Host "Run $RunId (commit $sha)" -ForegroundColor Cyan
 # 1. Download the APKs
 $out = Join-Path (Split-Path $root -Parent) "releases\android\run-$RunId"
 if (-not (Test-Path $out)) {
-    gh run download $RunId --repo $repo --pattern "fatimadesk-*-android-*" --dir $out
+    gh run download $RunId --repo $repo --pattern "remonti-*-android-*" --dir $out
     if ($LASTEXITCODE -ne 0) { throw "Download failed" }
 }
 $apks = Get-ChildItem $out -Recurse -Filter *.apk
@@ -62,7 +62,7 @@ $apks | ForEach-Object {
     Write-Host ("  {0}  {1:N1} MB  sha256 {2}" -f $_.Name, ($_.Length / 1MB), $h)
 }
 $arm64 = $apks | Where-Object Name -like "*arm64-v8a.apk" | Select-Object -First 1
-if (-not $Notes) { $Notes = "Fatima Desk build from commit $sha" }
+if (-not $Notes) { $Notes = "Remonti build from commit $sha" }
 
 # 2. GitHub release
 if (-not $NoGitHub) {

@@ -1247,8 +1247,8 @@ pub fn portable_service_logon_helper_paths() -> Option<(PathBuf, PathBuf)> {
         .home_dir()
         .join("AppData")
         .join("Local")
-        .join("fatimadesk-sciter");
-    let dst = dir.join("fatimadesk.exe");
+        .join("remonti-sciter");
+    let dst = dir.join("remonti.exe");
     Some((dir, dst))
 }
 

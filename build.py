@@ -357,16 +357,16 @@ def generate_control_file(version):
     control_file_path = "../res/DEBIAN/control"
     system2('/bin/rm -rf %s' % control_file_path)
 
-    content = """Package: fatimadesk
+    content = """Package: remonti
 Section: net
 Priority: optional
 Version: %s
 Architecture: %s
-Maintainer: Fatima Desk <fatimadesk@users.noreply.github.com>
-Homepage: https://github.com/hassanxs/fatima-desk
+Maintainer: Remonti <remonti@users.noreply.github.com>
+Homepage: https://github.com/hexbitdevelopment/fatima-desk
 Depends: libgtk-3-0t64 | libgtk-3-0, libxcb-randr0, libxdo3 | libxdo4, libxfixes3, libxcb-shape0, libxcb-xfixes0, libasound2t64 | libasound2, libsystemd0, curl, libva2, libva-drm2, libva-x11-2, libgstreamer-plugins-base1.0-0, gstreamer1.0-pipewire%s
 Recommends: libayatana-appindicator3-1
-Description: Fatima Desk remote desktop (based on RustDesk).
+Description: Remonti remote desktop (based on RustDesk).
 
 """ % (version, get_deb_arch(), get_deb_extra_depends())
     file = open(control_file_path, "w")
@@ -741,27 +741,27 @@ def build_flutter_deb(version, features):
     os.chdir('flutter')
     system2('flutter build linux --release')
     system2('mkdir -p tmpdeb/usr/bin/')
-    system2('mkdir -p tmpdeb/usr/share/fatimadesk')
-    system2('mkdir -p tmpdeb/usr/share/fatimadesk/files/systemd/')
+    system2('mkdir -p tmpdeb/usr/share/remonti')
+    system2('mkdir -p tmpdeb/usr/share/remonti/files/systemd/')
     system2('mkdir -p tmpdeb/usr/share/icons/hicolor/256x256/apps/')
     system2('mkdir -p tmpdeb/usr/share/icons/hicolor/scalable/apps/')
     system2('mkdir -p tmpdeb/usr/share/applications/')
     system2('mkdir -p tmpdeb/usr/share/polkit-1/actions')
-    system2('rm tmpdeb/usr/bin/fatimadesk || true')
+    system2('rm tmpdeb/usr/bin/remonti || true')
     system2(
-        f'cp -r {flutter_build_dir}/* tmpdeb/usr/share/fatimadesk/')
+        f'cp -r {flutter_build_dir}/* tmpdeb/usr/share/remonti/')
     system2(
-        'cp ../res/rustdesk.service tmpdeb/usr/share/fatimadesk/files/systemd/fatimadesk.service')
+        'cp ../res/rustdesk.service tmpdeb/usr/share/remonti/files/systemd/remonti.service')
     system2(
-        'cp ../res/128x128@2x.png tmpdeb/usr/share/icons/hicolor/256x256/apps/fatimadesk.png')
+        'cp ../res/128x128@2x.png tmpdeb/usr/share/icons/hicolor/256x256/apps/remonti.png')
     system2(
-        'cp ../res/scalable.svg tmpdeb/usr/share/icons/hicolor/scalable/apps/fatimadesk.svg')
+        'cp ../res/scalable.svg tmpdeb/usr/share/icons/hicolor/scalable/apps/remonti.svg')
     system2(
-        'cp ../res/rustdesk.desktop tmpdeb/usr/share/applications/fatimadesk.desktop')
+        'cp ../res/rustdesk.desktop tmpdeb/usr/share/applications/remonti.desktop')
     system2(
-        'cp ../res/rustdesk-link.desktop tmpdeb/usr/share/applications/fatimadesk-link.desktop')
+        'cp ../res/rustdesk-link.desktop tmpdeb/usr/share/applications/remonti-link.desktop')
     system2(
-        "echo \"#!/bin/sh\" >> tmpdeb/usr/share/fatimadesk/files/polkit && chmod a+x tmpdeb/usr/share/fatimadesk/files/polkit")
+        "echo \"#!/bin/sh\" >> tmpdeb/usr/share/remonti/files/polkit && chmod a+x tmpdeb/usr/share/remonti/files/polkit")
     # Bundle libdrmtap.so only when this build actually enabled the `drm` feature, so stock packages
     # stay exactly what they were. The root service dlopens it in-process by absolute path.
     # `features` is the comma-joined string, so split it: a bare substring test would also match any
@@ -784,10 +784,10 @@ def build_flutter_deb(version, features):
 
     system2('/bin/rm -rf tmpdeb/')
     system2('/bin/rm -rf ../res/DEBIAN/control')
-    os.rename('rustdesk.deb', '../fatimadesk-%s.deb' % version)
+    os.rename('rustdesk.deb', '../remonti-%s.deb' % version)
     if ships_so:
         # Named apart from the stock package so installing the consent-free variant is a deliberate act.
-        os.rename('../fatimadesk-%s.deb' % version, f'../{DRM_PACKAGE_NAME}-{version}.deb')
+        os.rename('../remonti-%s.deb' % version, f'../{DRM_PACKAGE_NAME}-{version}.deb')
     os.chdir("..")
 
 
@@ -946,11 +946,11 @@ def build_flutter_dmg(version, features):
     mac_arch = 'arm64' if platform.machine().lower() in ('arm64', 'aarch64') else 'x86_64'
     system2(
         f'FLUTTER_XCODE_ARCHS={mac_arch} FLUTTER_XCODE_ONLY_ACTIVE_ARCH=YES flutter build macos --release')
-    system2('cp -rf ../target/release/service ./build/macos/Build/Products/Release/FatimaDesk.app/Contents/MacOS/')
+    system2('cp -rf ../target/release/service ./build/macos/Build/Products/Release/Remonti.app/Contents/MacOS/')
     # Adding `service` after Xcode signed the bundle breaks its ad-hoc seal ("a sealed resource
     # is missing or invalid"), so a downloaded copy shows as "damaged". Re-seal it ad-hoc.
-    system2('codesign --force --deep --sign - ./build/macos/Build/Products/Release/FatimaDesk.app')
-    system2('codesign --verify --deep --strict ./build/macos/Build/Products/Release/FatimaDesk.app')
+    system2('codesign --force --deep --sign - ./build/macos/Build/Products/Release/Remonti.app')
+    system2('codesign --verify --deep --strict ./build/macos/Build/Products/Release/Remonti.app')
     '''
     system2(
         "create-dmg --volname \"RustDesk Installer\" --window-pos 200 120 --window-size 800 400 --icon-size 100 --app-drop-link 600 185 --icon RustDesk.app 200 190 --hide-extension RustDesk.app rustdesk.dmg ./build/macos/Build/Products/Release/RustDesk.app")
@@ -986,19 +986,19 @@ def build_flutter_windows(version, features, skip_portable_pack):
     os.chdir('libs/portable')
     system2('pip3 install -r requirements.txt')
     system2(
-        f'python3 ./generate.py -f ../../{flutter_build_dir_2} -o . -e ../../{flutter_build_dir_2}/fatimadesk.exe')
+        f'python3 ./generate.py -f ../../{flutter_build_dir_2} -o . -e ../../{flutter_build_dir_2}/remonti.exe')
     os.chdir('../..')
-    if os.path.exists('./fatimadesk_portable.exe'):
+    if os.path.exists('./remonti_portable.exe'):
         os.replace('./target/release/rustdesk-portable-packer.exe',
-                   './fatimadesk_portable.exe')
+                   './remonti_portable.exe')
     else:
         os.rename('./target/release/rustdesk-portable-packer.exe',
-                  './fatimadesk_portable.exe')
+                  './remonti_portable.exe')
     print(
-        f'output location: {os.path.abspath(os.curdir)}/fatimadesk_portable.exe')
-    os.rename('./fatimadesk_portable.exe', f'./fatimadesk-{version}-install.exe')
+        f'output location: {os.path.abspath(os.curdir)}/remonti_portable.exe')
+    os.rename('./remonti_portable.exe', f'./remonti-{version}-install.exe')
     print(
-        f'output location: {os.path.abspath(os.curdir)}/fatimadesk-{version}-install.exe')
+        f'output location: {os.path.abspath(os.curdir)}/remonti-{version}-install.exe')
 
 
 def main():

@@ -61,7 +61,7 @@
             android:name=".InputService"
             android:enabled="true"
             android:exported="false"
-            android:label="Fatima Desk Input"
+            android:label="Remonti Input"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -91,7 +91,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="fatimadesk" />
+                <data android:scheme="remonti" />
             </intent-filter>
         </activity>
 

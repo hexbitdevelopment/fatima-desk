@@ -2642,11 +2642,12 @@ class _AboutState extends State<_About> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Hassan Latif.\n$license',
+                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Hexbit Development - Popescu Flavius.\n'
+                            'Based on Fatima Desk © Hassan Latif and on RustDesk © Purslane Tech Pte. Ltd. (AGPL-3.0).\n$license',
                             style: const TextStyle(color: Colors.white),
                           ),
                           Text(
-                            'Made with heart in Pakistan!',
+                            'Developer: Hexbit Development - Popescu Flavius',
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white),

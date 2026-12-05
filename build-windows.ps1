@@ -30,7 +30,7 @@ param([switch]$Installer, [switch]$SkipSetup, [switch]$SkipBridge)
 # are caught by Run's exit-code check and -ErrorAction Stop on cmdlets.
 $ErrorActionPreference = 'Continue'
 $Repo = $PSScriptRoot
-$FlutterRoot = if ($env:FD_FLUTTER_ROOT) { $env:FD_FLUTTER_ROOT } else { 'D:\dev\flutter' }
+$FlutterRoot = if ($env:FD_FLUTTER_ROOT) { $env:FD_FLUTTER_ROOT } else { 'C:\tools\flutter3.2.4\flutter' }
 
 if (-not $env:VCPKG_ROOT) { $env:VCPKG_ROOT = 'D:\dev\vcpkg' }
 if (-not $env:LIBCLANG_PATH) { $env:LIBCLANG_PATH = 'C:\Program Files\LLVM\bin' }
@@ -106,7 +106,7 @@ if (-not $SkipBridge) {
 # install .exe.
 Step 'Adding the virtual display driver'
 $iddHash = '629B51E9944762BAE73948171C65D09A79595CF4C771A82EBC003FBBA5B24F51'
-$iddZip = Join-Path $env:TEMP 'fatimadesk-usbmmidd_v2.zip'
+$iddZip = Join-Path $env:TEMP 'remonti-usbmmidd_v2.zip'
 if (-not (Test-Path $iddZip) -or (Get-FileHash $iddZip -Algorithm SHA256).Hash -ne $iddHash) {
     Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip' -OutFile $iddZip -ErrorAction Stop
     if ((Get-FileHash $iddZip -Algorithm SHA256 -ErrorAction Stop).Hash -ne $iddHash) {
@@ -122,12 +122,12 @@ Expand-Archive -Path $iddZip -DestinationPath $iddParent -ErrorAction Stop
 # instead of installing the driver through SetupAPI.
 Remove-Item -Recurse -Force "$iddDir\Win32", "$iddDir\deviceinstaller64.exe", "$iddDir\deviceinstaller.exe", "$iddDir\usbmmidd.bat" -ErrorAction Stop
 
-Step 'Building Fatima Desk (Rust core + Flutter UI)'
+Step 'Building Remonti (Rust core + Flutter UI)'
 if ($Installer) {
     # build.py calls "python3", which on Windows is often only the Microsoft
     # Store shortcut. Put a shim for the real Python first on PATH for this
     # build only.
-    $shim = Join-Path $env:TEMP 'fatimadesk-python3-shim'
+    $shim = Join-Path $env:TEMP 'remonti-python3-shim'
     New-Item -ItemType Directory -Force $shim | Out-Null
     $py = (Get-Command python -ErrorAction Stop).Source
     Set-Content -Path "$shim\python3.cmd" -Value "@`"$py`" %*" -Encoding ascii
@@ -137,25 +137,25 @@ if ($Installer) {
     Run python build.py --portable --flutter --skip-portable-pack --hwcodec --vram
 }
 
-Step 'Copying to dist\FatimaDesk'
+Step 'Copying to dist\Remonti'
 $release = 'flutter\build\windows\x64\runner\Release'
 foreach ($f in 'usbmmIdd.inf', 'usbmmidd.cat', 'x64\usbmmIdd.dll') {
     if (-not (Test-Path "$iddDir\$f")) { throw "Virtual display driver file missing: $f" }
 }
-if (Test-Path dist\FatimaDesk) { Remove-Item -Recurse -Force dist\FatimaDesk -ErrorAction Stop }
+if (Test-Path dist\Remonti) { Remove-Item -Recurse -Force dist\Remonti -ErrorAction Stop }
 New-Item -ItemType Directory -Force dist -ErrorAction Stop | Out-Null
-Copy-Item -Recurse $release dist\FatimaDesk -ErrorAction Stop
-Write-Host "`nDone: $Repo\dist\FatimaDesk\fatimadesk.exe" -ForegroundColor Green
+Copy-Item -Recurse $release dist\Remonti -ErrorAction Stop
+Write-Host "`nDone: $Repo\dist\Remonti\remonti.exe" -ForegroundColor Green
 
 if ($Installer) {
     $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
     Step 'Collecting the files to hand out'
-    $exe = "fatimadesk-$version-install.exe"
+    $exe = "remonti-$version-install.exe"
     if (-not (Test-Path $exe)) { throw "$exe was not produced by the portable packer" }
     Move-Item -Force $exe "dist\$exe" -ErrorAction Stop
-    $zip = "dist\fatimadesk-$version-windows-portable.zip"
+    $zip = "dist\remonti-$version-windows-portable.zip"
     if (Test-Path $zip) { Remove-Item -Force $zip }
-    Compress-Archive -Path dist\FatimaDesk -DestinationPath $zip -ErrorAction Stop
+    Compress-Archive -Path dist\Remonti -DestinationPath $zip -ErrorAction Stop
 
     # ---- MSI (RustDesk's WiX v4 project in res\msi) ---------------------
     # preprocess.py rewrites the project in place, so build from a copy and
@@ -170,21 +170,21 @@ if ($Installer) {
     # Same layout as res\ (the project reads ..\icon.ico), in a folder whose
     # path has no spaces: preprocess.py runs the app through an unquoted shell
     # command, which breaks on paths like "D:\Projects\Fatima Desk".
-    $workRoot = Join-Path $env:TEMP 'fatimadesk-msi'
+    $workRoot = Join-Path $env:TEMP 'remonti-msi'
     if ($workRoot -match ' ') { throw "MSI build folder path must not contain spaces: $workRoot" }
     $work = Join-Path $workRoot 'msi'
     if (Test-Path $workRoot) { Remove-Item -Recurse -Force $workRoot -ErrorAction Stop }
     New-Item -ItemType Directory -Force $workRoot | Out-Null
     Copy-Item -Recurse res\msi $work -ErrorAction Stop
     Copy-Item res\icon.ico (Join-Path $workRoot 'icon.ico') -ErrorAction Stop
-    Copy-Item -Recurse dist\FatimaDesk (Join-Path $workRoot 'FatimaDesk') -ErrorAction Stop
+    Copy-Item -Recurse dist\Remonti (Join-Path $workRoot 'Remonti') -ErrorAction Stop
     # Add/Remove Programs links: Fatima Desk's repo instead of RustDesk's.
     $pre = Join-Path $work 'preprocess.py'
-    (Get-Content $pre -Raw) -replace 'https://github.com/rustdesk/rustdesk(/issues/)?', 'https://github.com/hassanxs/fatima-desk' |
+    (Get-Content $pre -Raw) -replace 'https://github.com/rustdesk/rustdesk(/issues/)?', 'https://github.com/hexbitdevelopment/fatima-desk' |
         Set-Content $pre -Encoding utf8 -NoNewline
     Push-Location $work
     try {
-        Run python preprocess.py -d ..\FatimaDesk --app-name FatimaDesk -m 'Hassan Latif'
+        Run python preprocess.py -d ..\Remonti --app-name Remonti -m 'Remonti'
         # RustDesk's own license terms would only get their names swapped by
         # preprocess.py; show Fatima Desk's AGPL notice instead.
         Copy-Item -Force (Join-Path $Repo 'branding\msi-license.rtf') 'Package\License.rtf' -ErrorAction Stop
@@ -193,7 +193,7 @@ if ($Installer) {
         Run $msbuild msi.sln '/p:Configuration=Release' '/p:Platform=x64' '/p:TargetVersion=Windows10' '/v:minimal'
         $built = Get-ChildItem 'Package\bin\*\Release\en-us\Package.msi' | Select-Object -First 1
         if (-not $built) { throw 'Package.msi was not produced' }
-        $msi = "fatimadesk-$version-x64.msi"
+        $msi = "remonti-$version-x64.msi"
         Move-Item -Force $built.FullName (Join-Path $Repo "dist\$msi") -ErrorAction Stop
     } finally {
         Pop-Location

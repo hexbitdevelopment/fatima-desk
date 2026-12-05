@@ -31,7 +31,7 @@ Future<void> fdAndroidUpdate(String releasePageUrl) async {
     return;
   }
   final url = 'https://github.com/hexbitdevelopment/fatima-desk/releases/download/'
-      '$tag/fatimadesk-${m.group(1)}-$abi.apk';
+      '$tag/remonti-${m.group(1)}-$abi.apk';
 
   double progress = 0;
   bool canceled = false;
@@ -39,7 +39,7 @@ Future<void> fdAndroidUpdate(String releasePageUrl) async {
   gFFI.dialogManager.show((setState, close, context) {
     update = setState;
     return CustomAlertDialog(
-      title: Text('${translate('Downloading')} Fatima Desk $tag'),
+      title: Text('${translate('Downloading')} Remonti $tag'),
       content: LinearProgressIndicator(value: progress > 0 ? progress : null),
       actions: [
         dialogButton('Cancel', onPressed: () {
@@ -54,7 +54,7 @@ Future<void> fdAndroidUpdate(String releasePageUrl) async {
   try {
     final dir = Directory('${(await getTemporaryDirectory()).path}/updates');
     await dir.create(recursive: true);
-    final file = File('${dir.path}/fatimadesk-update.apk');
+    final file = File('${dir.path}/remonti-update.apk');
     final resp = await client.send(http.Request('GET', Uri.parse(url)));
     if (resp.statusCode != 200) {
       throw 'HTTP ${resp.statusCode}';
@@ -91,7 +91,7 @@ void _askToAllowInstalls() {
     return CustomAlertDialog(
       title: Text(translate('Update')),
       content: const Text(
-          'To install the update, allow Fatima Desk to install apps, then tap the update button again.'),
+          'To install the update, allow Remonti to install apps, then tap the update button again.'),
       actions: [
         dialogButton('Cancel', onPressed: close, isOutline: true),
         dialogButton('Settings', onPressed: () {

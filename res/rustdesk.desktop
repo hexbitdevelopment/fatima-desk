@@ -1,19 +1,19 @@
 [Desktop Entry]
-Name=Fatima Desk
+Name=Remonti
 GenericName=Remote Desktop
 Comment=Remote Desktop
-Exec=fatimadesk %u
-Icon=fatimadesk
+Exec=remonti %u
+Icon=remonti
 Terminal=false
 Type=Application
 StartupNotify=true
 Categories=Network;RemoteAccess;GTK;
 Keywords=internet;linux;dart;rust;remote-control;p2p;teamviewer;rust-lang;rdp;remote-desktop;vnc;
 Actions=new-window;
-StartupWMClass=fatimadesk
+StartupWMClass=remonti
 
 X-Desktop-File-Install-Version=0.23
 
 [Desktop Action new-window]
 Name=Open a New Window
-Exec=fatimadesk %u
+Exec=remonti %u

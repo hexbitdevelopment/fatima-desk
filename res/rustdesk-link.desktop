@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=Fatima Desk
+Name=Remonti
 NoDisplay=true
-MimeType=x-scheme-handler/fatimadesk;
-TryExec=fatimadesk
-Exec=fatimadesk %u
-Icon=fatimadesk
+MimeType=x-scheme-handler/remonti;
+TryExec=remonti
+Exec=remonti %u
+Icon=remonti
 Terminal=false
 Type=Application
 StartupNotify=false
-StartupWMClass=fatimadesk
+StartupWMClass=remonti

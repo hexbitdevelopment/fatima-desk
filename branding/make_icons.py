@@ -1,6 +1,6 @@
-"""Fatima Desk logo generator.
+"""Remonti logo generator.
 
-Draws the Fatima Desk logo (a monitor with a bold "F" and an amber remote
+Draws the Remonti logo (a monitor with a bold "R" and an amber remote
 cursor, on a blue-to-violet rounded tile) and writes every icon file the
 Windows, macOS, Linux and iOS builds use. Run from the repository root:
 
@@ -32,11 +32,13 @@ MONITOR_STROKE = 64
 NECK = (472, 712, 552, 796)
 BASE = (352, 792, 672, 848)
 BASE_RADIUS = 28
-F_BARS = [                              # the letter F, as three bars
-    (372, 352, 452, 600),               # stem
-    (372, 352, 652, 420),               # top arm
-    (372, 452, 592, 520),               # middle arm
+R_BARS = [                              # the letter R: stem, bowl as three bars
+    (340, 352, 420, 600),               # stem
+    (340, 352, 576, 420),               # top
+    (340, 460, 576, 528),               # middle
+    (508, 352, 576, 528),               # right side of the bowl
 ]
+R_LEG = [(430, 528), (520, 528), (592, 600), (502, 600)]
 CURSOR = [(612, 470), (612, 614), (648, 580), (673, 638),
           (697, 628), (672, 572), (719, 572)]
 
@@ -61,10 +63,12 @@ def svg(tile=True, glyph=WHITE, cursor=AMBER):
     parts.append(
         f'<rect x="{x0 + s}" y="{y0 + s}" width="{x1 - x0 - 2 * s}" height="{y1 - y0 - 2 * s}" '
         f'rx="{MONITOR_RADIUS - s}" fill="none" stroke="{g}" stroke-width="{MONITOR_STROKE}"/>')
-    for (a, b, c, d) in [NECK] + F_BARS:
+    for (a, b, c, d) in [NECK] + R_BARS:
         parts.append(f'<rect x="{a}" y="{b}" width="{c - a}" height="{d - b}" fill="{g}"/>')
     a, b, c, d = BASE
     parts.append(f'<rect x="{a}" y="{b}" width="{c - a}" height="{d - b}" rx="{BASE_RADIUS}" fill="{g}"/>')
+    leg = ' '.join(f'{x},{y}' for x, y in R_LEG)
+    parts.append(f'<polygon points="{leg}" fill="{g}"/>')
     pts = ' '.join(f'{x},{y}' for x, y in CURSOR)
     parts.append(f'<polygon points="{pts}" fill="{_hex(cursor)}" stroke-linejoin="round"/>')
     parts.append('</svg>')
@@ -96,10 +100,10 @@ def _text_path(text, font_file, size, x, baseline):
 
 
 def wordmark_svg():
-    """Icon plus the "Fatima Desk" name, for headers and about pages.
+    """Icon plus the "Remonti" name, for headers and about pages.
     The name is drawn with Roboto Bold (Apache-2.0, branding/fonts)."""
     inner = svg().split('\n', 1)[1].rsplit('</svg>', 1)[0]
-    d, width = _text_path('Fatima Desk', WORDMARK_FONT, 460, 1180, 690)
+    d, width = _text_path('Remonti', WORDMARK_FONT, 460, 1180, 690)
     w = int(1180 + width + 80)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 1024" width="{w}" height="1024">\n'
@@ -142,9 +146,10 @@ def render(size, tile=True, glyph=WHITE, cursor=AMBER, margin=0.0):
         img.paste(_gradient(big), (0, 0), hole)
     else:
         img.paste((0, 0, 0, 0), (0, 0), hole)
-    for box in [NECK] + F_BARS:
+    for box in [NECK] + R_BARS:
         d.rectangle(tuple(v * k for v in box), fill=glyph + (255,))
     d.rounded_rectangle(tuple(v * k for v in BASE), BASE_RADIUS * k, fill=glyph + (255,))
+    d.polygon([(x * k, y * k) for x, y in R_LEG], fill=glyph + (255,))
     d.polygon([(x * k, y * k) for x, y in CURSOR], fill=cursor + (255,))
     out = img.resize((size, size), Image.LANCZOS)
     if margin:
@@ -188,8 +193,8 @@ def main():
         return
 
     # Vector masters
-    write_text('branding/fatima-desk-logo.svg', svg())
-    write_text('branding/fatima-desk-wordmark.svg', wordmark_svg())
+    write_text('branding/remonti-logo.svg', svg())
+    write_text('branding/remonti-wordmark.svg', wordmark_svg())
     write_text('res/scalable.svg', svg())
     write_text('res/logo.svg', svg())
     write_text('res/logo-header.svg', wordmark_svg())
@@ -230,7 +235,7 @@ def main():
             bg.paste(_gradient(w), (0, 0))
             bg.paste(icon, (0, 0), icon)
             bg.save(p(f'{ios}/{f}'))
-    print('wrote all Fatima Desk icon files')
+    print('wrote all Remonti icon files')
 
 
 if __name__ == '__main__':

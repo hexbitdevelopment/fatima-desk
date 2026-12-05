@@ -99,7 +99,7 @@ android {
 
     defaultConfig {
         // Fatima Desk identity. The Kotlin package and namespace stay com.carriez.flutter_hbb because the Rust JNI exports are named after it.
-        applicationId "com.fatimadesk.app"
+        applicationId "com.remonti.app"
         minSdkVersion 22
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()

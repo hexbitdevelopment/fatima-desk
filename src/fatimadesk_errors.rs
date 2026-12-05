@@ -4,7 +4,7 @@
 
 use hbb_common::config::{self, Config};
 
-pub const SERVER_UNREACHABLE: &str = "Failed to connect to Fatima Desk server. Please try later";
+pub const SERVER_UNREACHABLE: &str = "Failed to connect to Remonti server. Please try later";
 
 /// The message to show instead of `err`, when `err` names one of our servers.
 pub fn user_facing(err: &str) -> Option<&'static str> {

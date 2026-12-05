@@ -1102,7 +1102,7 @@ pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String>
             *release_id
         }
         _ => bail!(
-            "Update URL is not a Fatima Desk release tag URL: {}",
+            "Update URL is not a Remonti release tag URL: {}",
             update_url
         ),
     };
@@ -1133,7 +1133,7 @@ pub(crate) fn display_version_from_release_id(release_id: &str) -> ResultType<St
     let display_version = release_id.strip_prefix('v').unwrap_or(release_id);
     if display_version.contains("-fd") {
         if crate::fatimadesk_update::parse_release(display_version).is_none() {
-            bail!("Release id is not a Fatima Desk release: {}", release_id);
+            bail!("Release id is not a Remonti release: {}", release_id);
         }
         return Ok(display_version.to_owned());
     }
@@ -3130,7 +3130,7 @@ mod tests {
     }
 
     #[test]
-    fn parses_fatimadesk_release_url() {
+    fn parses_remonti_release_url() {
         let update_url = "https://github.com/hexbitdevelopment/fatima-desk/releases/tag/v1.5.3-fd2";
 
         assert_eq!(release_id_from_update_url(update_url).unwrap(), "v1.5.3-fd2");

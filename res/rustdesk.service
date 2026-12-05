@@ -1,17 +1,17 @@
 [Unit]
-Description=Fatima Desk
+Description=Remonti
 Requires=network.target
 After=systemd-user-sessions.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/fatimadesk --service
+ExecStart=/usr/bin/remonti --service
 # kill --tray and --server both
-ExecStop=pkill -f "fatimadesk --"
+ExecStop=pkill -f "remonti --"
 # below two lines do not work, have to use above one line
 #ExecStop=pkill -f "fatimadesk --tray"
 #ExecStop=pkill -f "fatimadesk --server"
-PIDFile=/run/fatimadesk.pid
+PIDFile=/run/remonti.pid
 KillMode=mixed
 TimeoutStopSec=30
 User=root

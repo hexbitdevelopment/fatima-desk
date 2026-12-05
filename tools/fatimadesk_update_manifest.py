@@ -1,8 +1,8 @@
-"""Signed update manifest for a Fatima Desk release.
+"""Signed update manifest for a Remonti release.
 
 The app's updater (src/updater, src/update_metadata.rs) only installs a file
-listed in the release's `fatimadesk-update.json` with a matching size and
-SHA-256, and only if `fatimadesk-update.json.sig` is a valid Ed25519
+listed in the release's `remonti-update.json` with a matching size and
+SHA-256, and only if `remonti-update.json.sig` is a valid Ed25519
 signature by a key in TRUSTED_UPDATE_KEYS. Needs `pip install cryptography`.
 
     # once: make the signing key (keep it secret, outside the repository)
@@ -29,14 +29,14 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 REPO = 'hexbitdevelopment/fatima-desk'
 KEY_ID = '2026-fd-ed25519-1'
 CONTEXT = b'RustDesk update metadata v1\n'   # must match update_metadata.rs
-MANIFEST = 'fatimadesk-update.json'
+MANIFEST = 'remonti-update.json'
 
 # (file name pattern, platform, arch, format). Only formats the updater installs.
 ARTIFACTS = [
-    (r'fatimadesk-{v}-x64\.msi', 'windows', 'x86_64', 'msi'),
-    (r'fatimadesk-{v}-install\.exe', 'windows', 'x86_64', 'exe'),
-    (r'fatimadesk-{v}-aarch64\.dmg', 'macos', 'aarch64', 'dmg'),
-    (r'fatimadesk-{v}-x86_64\.dmg', 'macos', 'x86_64', 'dmg'),
+    (r'remonti-{v}-x64\.msi', 'windows', 'x86_64', 'msi'),
+    (r'remonti-{v}-install\.exe', 'windows', 'x86_64', 'exe'),
+    (r'remonti-{v}-aarch64\.dmg', 'macos', 'aarch64', 'dmg'),
+    (r'remonti-{v}-x86_64\.dmg', 'macos', 'x86_64', 'dmg'),
 ]
 
 

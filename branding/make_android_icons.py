@@ -1,4 +1,4 @@
-"""Write the Fatima Desk Android launcher and notification icons.
+"""Write the Remonti Android launcher and notification icons.
 
 Uses the same logo geometry as make_icons.py. Run from the repository root:
 
@@ -64,7 +64,7 @@ def main():
         stat = round(24 * k)
         glyph_on(stat, 1.0, glyph=mi.WHITE, cursor=mi.WHITE).convert('LA').save(
             os.path.join(d, 'ic_stat_logo.png'))
-    print('wrote Fatima Desk Android icons')
+    print('wrote Remonti Android icons')
 
 
 if __name__ == '__main__':

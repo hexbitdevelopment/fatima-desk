@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Fatima Desk" "\0"
-            VALUE "FileDescription", "Fatima Desk Remote Desktop" "\0"
+            VALUE "CompanyName", "Remonti" "\0"
+            VALUE "FileDescription", "Remonti Remote Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "fatimadesk" "\0"
+            VALUE "InternalName", "remonti" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 Fatima Desk. Based on RustDesk (AGPL-3.0)." "\0"
-            VALUE "OriginalFilename", "fatimadesk.exe" "\0"
-            VALUE "ProductName", "Fatima Desk" "\0"
+            VALUE "OriginalFilename", "remonti.exe" "\0"
+            VALUE "ProductName", "Remonti" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

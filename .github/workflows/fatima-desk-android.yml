@@ -23,7 +23,7 @@
 #                               "Firebase App Distribution Admin" role
 # The arm64-v8a APK is sent to the tester group in the "firebase_groups" input.
 
-name: Fatima Desk Android
+name: Remonti Android
 
 on:
   workflow_dispatch:
@@ -235,7 +235,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
         with:
-          prefix-key: fatimadesk-android
+          prefix-key: remonti-android
           key: ${{ matrix.job.target }}
 
       - name: Build Rust library
@@ -299,23 +299,23 @@ jobs:
           popd
           mkdir -p out
           mv flutter/build/app/outputs/flutter-apk/app-${{ matrix.job.abi }}-release.apk \
-             out/fatimadesk-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
+             out/remonti-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
           rm -f ./flutter/android/key.properties "$RUNNER_TEMP/release.jks"
 
       - name: Verify APK
         run: |
           BT=$(ls -d /usr/local/lib/android/sdk/build-tools/* | sort -V | tail -n 1)
-          apk=out/fatimadesk-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
+          apk=out/remonti-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
           "$BT/aapt" dump badging "$apk" | grep -E "^package:|^application-label:|^native-code:|^sdkVersion:|^targetSdkVersion:"
           "$BT/apksigner" verify --verbose --print-certs "$apk" | grep -vi "^WARNING"
-          "$BT/aapt" dump badging "$apk" | grep -q "package: name='com.fatimadesk.app'"
-          "$BT/aapt" dump badging "$apk" | grep -q "application-label:'Fatima Desk'"
+          "$BT/aapt" dump badging "$apk" | grep -q "package: name='com.remonti.app'"
+          "$BT/aapt" dump badging "$apk" | grep -q "application-label:'Remonti'"
 
       - name: Upload APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: fatimadesk-${{ env.VERSION }}-android-${{ matrix.job.abi }}
-          path: out/fatimadesk-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
+          name: remonti-${{ env.VERSION }}-android-${{ matrix.job.abi }}
+          path: out/remonti-${{ env.VERSION }}-${{ matrix.job.abi }}.apk
           if-no-files-found: error
           retention-days: 7
 
@@ -341,7 +341,7 @@ jobs:
         if: steps.check.outputs.ok == 'true'
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: fatimadesk-${{ env.VERSION }}-android-arm64-v8a
+          name: remonti-${{ env.VERSION }}-android-arm64-v8a
           path: out
 
       - name: Send to testers
@@ -354,6 +354,6 @@ jobs:
         run: |
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
-          [ -n "$NOTES" ] || NOTES="Fatima Desk ${VERSION} (${GITHUB_SHA::9})"
-          npx --yes firebase-tools@13.29.1 appdistribution:distribute             "out/fatimadesk-${VERSION}-arm64-v8a.apk"             --app "$FIREBASE_APP_ID" --groups "$GROUPS" --release-notes "$NOTES"
+          [ -n "$NOTES" ] || NOTES="Remonti ${VERSION} (${GITHUB_SHA::9})"
+          npx --yes firebase-tools@13.29.1 appdistribution:distribute             "out/remonti-${VERSION}-arm64-v8a.apk"             --app "$FIREBASE_APP_ID" --groups "$GROUPS" --release-notes "$NOTES"
           rm -f "$RUNNER_TEMP/firebase-sa.json"
