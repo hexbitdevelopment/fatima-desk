@@ -30,7 +30,7 @@ param([switch]$Installer, [switch]$SkipSetup, [switch]$SkipBridge)
 # are caught by Run's exit-code check and -ErrorAction Stop on cmdlets.
 $ErrorActionPreference = 'Continue'
 $Repo = $PSScriptRoot
-$FlutterRoot = if ($env:FD_FLUTTER_ROOT) { $env:FD_FLUTTER_ROOT } else { 'C:\tools\flutter3.2.4\flutter' }
+$FlutterRoot = if ($env:FD_FLUTTER_ROOT) { $env:FD_FLUTTER_ROOT } else { 'D:\dev\flutter' }
 
 if (-not $env:VCPKG_ROOT) { $env:VCPKG_ROOT = 'D:\dev\vcpkg' }
 if (-not $env:LIBCLANG_PATH) { $env:LIBCLANG_PATH = 'C:\Program Files\LLVM\bin' }
